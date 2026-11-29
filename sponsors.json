@@ -5,10 +5,10 @@
       "slug": "papermc",
       "stats": {
         "balance": {
-          "valueInCents": 1552564
+          "valueInCents": 1309898
         },
         "monthlySpending": {
-          "valueInCents": 9234
+          "valueInCents": 89074
         }
       },
       "contributors": {
@@ -92,7 +92,7 @@
           {
             "name": "Chris Turrell",
             "image": "https://images.opencollective.com/user-e81971f1/avatar.png",
-            "totalAmountDonated": 29500
+            "totalAmountDonated": 30000
           },
           {
             "name": "Matt Artist",
@@ -330,6 +330,11 @@
             "totalAmountDonated": 7300
           },
           {
+            "name": "SpektrSoyuz",
+            "image": "https://images.opencollective.com/spektrsoyuz/avatar.png",
+            "totalAmountDonated": 7000
+          },
+          {
             "name": "SirKillian",
             "image": "https://images.opencollective.com/sirkillian/5f1a1fd/avatar.png",
             "totalAmountDonated": 6900
@@ -338,11 +343,6 @@
             "name": "Guest",
             "image": "https://images.opencollective.com/guest-cff6bbb4/avatar.png",
             "totalAmountDonated": 6600
-          },
-          {
-            "name": "SpektrSoyuz",
-            "image": "https://images.opencollective.com/spektrsoyuz/avatar.png",
-            "totalAmountDonated": 6500
           },
           {
             "name": "AoElite",
@@ -845,6 +845,11 @@
             "totalAmountDonated": 1000
           },
           {
+            "name": "Karl - J",
+            "image": "https://images.opencollective.com/karl-j-bb862aff/avatar.png",
+            "totalAmountDonated": 1000
+          },
+          {
             "name": "Void4x8",
             "image": "https://images.opencollective.com/void4x8/avatar.png",
             "totalAmountDonated": 900
@@ -862,11 +867,6 @@
           {
             "name": "Jokni",
             "image": "https://images.opencollective.com/jokni/73015e8/avatar.png",
-            "totalAmountDonated": 800
-          },
-          {
-            "name": "Karl - J",
-            "image": "https://images.opencollective.com/karl-j-bb862aff/avatar.png",
             "totalAmountDonated": 800
           },
           {
@@ -1176,7 +1176,7 @@
   "ghData": {
     "organization": {
       "sponsors": {
-        "totalCount": 48,
+        "totalCount": 47,
         "nodes": [
           {
             "login": "mbax",
@@ -1313,10 +1313,6 @@
           {
             "login": "GalaxyCaramel",
             "avatarUrl": "https://avatars.githubusercontent.com/u/62718316?size=64"
-          },
-          {
-            "login": "Gabimolia",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/65309548?size=64"
           },
           {
             "login": "atlasgong",
