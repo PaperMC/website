@@ -5,10 +5,10 @@
       "slug": "papermc",
       "stats": {
         "balance": {
-          "valueInCents": 1309898
+          "valueInCents": 1265378
         },
         "monthlySpending": {
-          "valueInCents": 89074
+          "valueInCents": 121599
         }
       },
       "contributors": {
@@ -17,17 +17,17 @@
           {
             "name": "BisectHosting",
             "image": "https://images.opencollective.com/bisecthosting/0e9c27d/logo.png",
-            "totalAmountDonated": 1220000
+            "totalAmountDonated": 1240000
           },
           {
             "name": "ManaCube",
             "image": "https://images.opencollective.com/manacube/52be8e7/avatar.png",
-            "totalAmountDonated": 210000
+            "totalAmountDonated": 215000
           },
           {
             "name": "Kyle Wood",
             "image": "https://images.opencollective.com/kyle-wood/57ef452/avatar.png",
-            "totalAmountDonated": 184000
+            "totalAmountDonated": 186000
           },
           {
             "name": "Duske Technologies GmbH",
@@ -77,7 +77,7 @@
           {
             "name": "Paper Chan",
             "image": "https://images.opencollective.com/paper-chan/21d649c/avatar.png",
-            "totalAmountDonated": 39699
+            "totalAmountDonated": 39799
           },
           {
             "name": "Andrew Steinborn",
@@ -87,7 +87,7 @@
           {
             "name": "Incognito",
             "image": "https://images.opencollective.com/user-b5fd8710/avatar.png",
-            "totalAmountDonated": 30000
+            "totalAmountDonated": 30500
           },
           {
             "name": "Chris Turrell",
@@ -102,7 +102,7 @@
           {
             "name": "Kevin D",
             "image": "https://images.opencollective.com/kevin-d1/73de99f/avatar.png",
-            "totalAmountDonated": 27500
+            "totalAmountDonated": 28000
           },
           {
             "name": "serhatkotan",
@@ -122,7 +122,7 @@
           {
             "name": "Gigadrive",
             "image": "https://images.opencollective.com/gigadrive/8d2b953/logo.png",
-            "totalAmountDonated": 23500
+            "totalAmountDonated": 24000
           },
           {
             "name": "Tyrriel",
@@ -152,7 +152,7 @@
           {
             "name": "Tyzoid",
             "image": "https://images.opencollective.com/tyzoid/avatar.png",
-            "totalAmountDonated": 18000
+            "totalAmountDonated": 18500
           },
           {
             "name": "CrazyHjonk",
@@ -182,7 +182,7 @@
           {
             "name": "Lexie Malina",
             "image": "https://images.opencollective.com/t-ch/avatar.png",
-            "totalAmountDonated": 14000
+            "totalAmountDonated": 14500
           },
           {
             "name": "CybrHare",
@@ -192,7 +192,7 @@
           {
             "name": "Finn Künstner",
             "image": "https://images.opencollective.com/finn-kuenstner/ddb8e09/avatar.png",
-            "totalAmountDonated": 12600
+            "totalAmountDonated": 12800
           },
           {
             "name": "Oyot Onyenwe",
@@ -205,6 +205,11 @@
             "totalAmountDonated": 12300
           },
           {
+            "name": "Brant Andrew",
+            "image": "https://images.opencollective.com/brant-andrew1/avatar.png",
+            "totalAmountDonated": 11500
+          },
+          {
             "name": "MiniCraft Server",
             "image": "https://images.opencollective.com/minicraftserver/9a936ea/avatar.png",
             "totalAmountDonated": 10810
@@ -212,11 +217,6 @@
           {
             "name": "enterih",
             "image": "https://images.opencollective.com/user-c225d331/53f0728/avatar.png",
-            "totalAmountDonated": 10500
-          },
-          {
-            "name": "Brant Andrew",
-            "image": "https://images.opencollective.com/brant-andrew1/avatar.png",
             "totalAmountDonated": 10500
           },
           {
@@ -255,6 +255,11 @@
             "totalAmountDonated": 10000
           },
           {
+            "name": "rafael5gr2",
+            "image": "https://images.opencollective.com/rafael5gr2/0dbdd21/avatar.png",
+            "totalAmountDonated": 10000
+          },
+          {
             "name": "Boxic",
             "image": "https://images.opencollective.com/boxic/bad4db4/avatar.png",
             "totalAmountDonated": 10000
@@ -282,7 +287,7 @@
           {
             "name": "TheRealLemon",
             "image": "https://images.opencollective.com/thereallemon/b23bfd0/avatar.png",
-            "totalAmountDonated": 9000
+            "totalAmountDonated": 9150
           },
           {
             "name": "Boiscljo",
@@ -290,18 +295,13 @@
             "totalAmountDonated": 9000
           },
           {
-            "name": "rafael5gr2",
-            "image": "https://images.opencollective.com/rafael5gr2/0dbdd21/avatar.png",
+            "name": "Chaosjan44",
+            "image": "https://images.opencollective.com/chaosjan44/26a924d/avatar.png",
             "totalAmountDonated": 9000
           },
           {
             "name": "P529",
             "image": "https://images.opencollective.com/p529/avatar.png",
-            "totalAmountDonated": 8500
-          },
-          {
-            "name": "Chaosjan44",
-            "image": "https://images.opencollective.com/chaosjan44/26a924d/avatar.png",
             "totalAmountDonated": 8500
           },
           {
@@ -327,7 +327,7 @@
           {
             "name": "TumbleweedMC",
             "image": "https://images.opencollective.com/tumbleweedmc/35ced61/avatar.png",
-            "totalAmountDonated": 7300
+            "totalAmountDonated": 7400
           },
           {
             "name": "SpektrSoyuz",
@@ -347,7 +347,7 @@
           {
             "name": "AoElite",
             "image": "https://images.opencollective.com/user-2d471226/avatar.png",
-            "totalAmountDonated": 6300
+            "totalAmountDonated": 6400
           },
           {
             "name": "Incognito",
@@ -437,12 +437,12 @@
           {
             "name": "HyperSilence#0001",
             "image": "https://images.opencollective.com/hypersilence-0001/avatar.png",
-            "totalAmountDonated": 4400
+            "totalAmountDonated": 4500
           },
           {
             "name": "TechnicallyCoded",
             "image": "https://images.opencollective.com/technicallycoded/84902a5/avatar.png",
-            "totalAmountDonated": 4400
+            "totalAmountDonated": 4500
           },
           {
             "name": "ChromMob",
@@ -462,7 +462,12 @@
           {
             "name": "Duncan Lock",
             "image": "https://images.opencollective.com/duncanlock/d63f2a8/avatar.png",
-            "totalAmountDonated": 3800
+            "totalAmountDonated": 4000
+          },
+          {
+            "name": "Simply Vanilla",
+            "image": "https://images.opencollective.com/simplyvanilla/924934b/logo.png",
+            "totalAmountDonated": 3700
           },
           {
             "name": "Afonso",
@@ -475,14 +480,9 @@
             "totalAmountDonated": 3600
           },
           {
-            "name": "Simply Vanilla",
-            "image": "https://images.opencollective.com/simplyvanilla/924934b/logo.png",
-            "totalAmountDonated": 3600
-          },
-          {
             "name": "SandwichBtw",
             "image": "https://images.opencollective.com/sandwichbtw/5cb6317/avatar.png",
-            "totalAmountDonated": 3500
+            "totalAmountDonated": 3600
           },
           {
             "name": "SteJGaming",
@@ -870,6 +870,11 @@
             "totalAmountDonated": 800
           },
           {
+            "name": "Leonidesu",
+            "image": "https://images.opencollective.com/leonidesu-16578fc1/avatar.png",
+            "totalAmountDonated": 800
+          },
+          {
             "name": "JustPlayerDE",
             "image": "https://images.opencollective.com/justplayerde/avatar.png",
             "totalAmountDonated": 700
@@ -877,11 +882,6 @@
           {
             "name": "Jakush",
             "image": "https://images.opencollective.com/jakush/avatar.png",
-            "totalAmountDonated": 700
-          },
-          {
-            "name": "Leonidesu",
-            "image": "https://images.opencollective.com/leonidesu-16578fc1/avatar.png",
             "totalAmountDonated": 700
           },
           {
@@ -1176,7 +1176,7 @@
   "ghData": {
     "organization": {
       "sponsors": {
-        "totalCount": 47,
+        "totalCount": 46,
         "nodes": [
           {
             "login": "mbax",
@@ -1349,10 +1349,6 @@
           {
             "login": "LilypadGG",
             "avatarUrl": "https://avatars.githubusercontent.com/u/131988708?size=64"
-          },
-          {
-            "login": "kojdad-alt",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/267461465?size=64"
           }
         ]
       }
