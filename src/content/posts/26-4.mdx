@@ -1,0 +1,176 @@
+---
+title: "26.4"
+date: "2026-12-10T12:00:00Z"
+author: "Paper Team"
+---
+
+## The 26.4 Update
+
+<MandatoryBackups version="26.4" />
+
+We would like to thank everyone that worked on this update:
+
+<Contributors
+  contributors={[
+    { username: "Doc94", sponsor: "https://github.com/sponsors/Doc94" },
+    { username: "Lulu13022002" },
+    { username: "lynxplay" },
+    { username: "Machine-Maker", sponsor: "https://github.com/sponsors/Machine-Maker" },
+    { username: "Owen1212055", sponsor: "https://github.com/sponsors/Owen1212055" },
+    { username: "kennytv" },
+  ]}
+/>
+
+If you'd like to support PaperMC as a whole, you can find more information at https://papermc.io/sponsors.
+
+## Changes for server owners
+
+### Config file merge
+
+As announced in the 26.3 post, all options from `bukkit.yml` and `spigot.yml` have been merged into the Paper config files. Depending on how they were applied, they are either in `config/paper-global.yml`, or in per-world options in `config/paper-world-defaults.yml`/the world's `paper-world.yml` files.
+
+Your existing configs are migrated automatically. The old files are moved to `config/legacy-backup/` as `bukkit.yml.old` and `spigot.yml.old`.
+
+The configs now also have comments explaining the individual options directly within them!
+
+#### Behavior changes
+
+Next to moved options, a few options have been upgraded or slightly changed:
+
+- **Structure seeds are set per structure set**: `structure-seeds.structure-sets` takes structure set ids such as `minecraft:villages`. Like `feature-seeds` before, they can now also be randomized for every structure set a world doesn't override via `structure-seeds.generate-random-seeds-for-all`
+- **Spawn limits and spawn intervals are per world** and no longer have the -1 value previously used to fall back to the bukkit config value
+- **Kick messages use MiniMessage**: This applies to everything under `messages.kick`; `{0}` placeholders became `%s`. The shutdown message now defaults to the translatable Vanilla message
+- **Auto-saving has been split**: `misc.auto-save-interval` in `paper-global.yml` covers server and player data, while the world option `chunks.auto-save-interval` covers chunks
+- **`below-zero-generation-in-existing-chunks` is global**: If a world had a different value in `spigot.yml`, that value is dropped
+- **`/spigot reload` has been removed**: Use `/paper reload` instead
+
+#### Changed value formats
+
+| Option                                                                                                                               | Change                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| `commands.tab-completion`, `messages.send-command-parse-failure-message`                                                             | Now a boolean                                |
+| `messages.kick.*`                                                                                                                    | Now MiniMessage                              |
+| `misc.deprecated-verbose`                                                                                                            | `true`, `false` or `default`                 |
+| `chunks.view-distance`, `chunks.simulation-distance`, `entities.spawning.trident-despawn-rate`, `entities.spawning.slime-chunk-seed` | A number or `default`                        |
+| `chunks.auto-save-interval`                                                                                                          | Always a number, `default` is gone           |
+| `attributes.overrides`                                                                                                               | A map, so any ranged attribute can be capped |
+| `structure-seeds.structure-sets`                                                                                                     | A map of structure set ids to seeds          |
+
+#### Removed options
+
+These were already unused and have been removed now:
+
+- From `bukkit.yml`: `settings.warn-on-overload`, `settings.plugin-profiling`, `settings.compatibility`
+- From `spigot.yml`: `commands.replace-commands`, `world-settings.*.max-tick-time`, `world-settings.*.verbose`
+- From `paper-global.yml`: `item-validation.display-name`, `item-validation.lore-line`, `item-validation.book.*`, `collisions.send-full-pos-for-hard-colliding-entities`
+
+#### Moved options
+
+A rough overview of the most commonly used options. The complete list of every renamed option is in the [tracking issue](https://github.com/PaperMC/Paper/issues/14304).
+
+| Old location                                                                        | New location                                                                               |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `bukkit.yml` `settings.*`                                                           | `paper-global.yml` `misc.*`                                                                |
+| `bukkit.yml` `spawn-limits.*`                                                       | world `entities.spawning.spawn-limits.*`                                                   |
+| `bukkit.yml` `ticks-per.*-spawns`                                                   | world `entities.spawning.ticks-per-spawn.*`                                                |
+| `bukkit.yml` `ticks-per.autosave`                                                   | `paper-global.yml` `misc.auto-save-interval` and world `chunks.auto-save-interval`         |
+| `bukkit.yml` `chunk-gc.period-in-ticks`                                             | `paper-global.yml` `chunk-system.plugin-loaded-chunk-timeout`                              |
+| `bukkit.yml` `worlds.<world>.generator`                                             | `paper-global.yml` `world-generators.<world>.generator`                                    |
+| `spigot.yml` `settings.bungeecord`                                                  | `paper-global.yml` `proxies.bungee-cord.enabled`                                           |
+| `spigot.yml` `settings.timeout-time`, `restart-on-crash`, `restart-script`          | `paper-global.yml` `watchdog.*`                                                            |
+| `spigot.yml` `settings.debug`, `log-villager-deaths`, `log-named-deaths`            | `paper-global.yml` `logging.*`                                                             |
+| `spigot.yml` `settings.attribute.<attribute>.max`                                   | `paper-global.yml` `attributes.overrides.minecraft:<attribute>.max`                        |
+| `spigot.yml` `messages.*`                                                           | `paper-global.yml` `messages.kick.*`                                                       |
+| `spigot.yml` `commands.*`                                                           | `paper-global.yml` `commands.*`, `spam-limiter.commands.*` and `logging.command-execution` |
+| `spigot.yml` `view-distance`, `simulation-distance`                                 | world `chunks.*`                                                                           |
+| `spigot.yml` `mob-spawn-range`, `*-despawn-rate`, `nerf-spawner-mobs`               | world `entities.spawning.*`                                                                |
+| `spigot.yml` `entity-tracking-range.*`, `entity-activation-range.*`                 | world `entities.tracking-range.*`, `entities.activation-range.*`                           |
+| `spigot.yml` `merge-radius.*`                                                       | world `entities.behavior.merge-radius.*`                                                   |
+| `spigot.yml` `hopper-amount`, `ticks-per.hopper-transfer`, `ticks-per.hopper-check` | world `hopper.amount`, `tick-rates.hopper-transfer`, `tick-rates.hopper-check`             |
+| `spigot.yml` `growth.<plant>-modifier`                                              | world `growth-modifiers.<plant>`                                                           |
+| `spigot.yml` `seed-<structure>`, `seed-slime`                                       | world `structure-seeds.structure-sets.*`, `entities.spawning.slime-chunk-seed`             |
+
+---
+
+## For developers
+
+### Command changes
+
+Vanilla reworked its command internals in 26.4. Next to the full command tree used for execution, there are now separate trees for parsing and for suggestions, restricting command stacks in them.
+
+- **[AsyncPlayerSendCommandsEvent](https://jd.papermc.io/paper/26.4/com/destroystokyo/paper/event/brigadier/AsyncPlayerSendCommandsEvent.html) is a compile-time break**: The nodes sent to the client are no longer `CommandSourceStack` nodes, so the generic bound was loosened from `<S extends CommandSourceStack>` to `<S>`. If you only want to hide commands from a player, prefer using [PlayerCommandSendEvent](https://jd.papermc.io/paper/26.4/org/bukkit/event/player/PlayerCommandSendEvent.html)
+- **Use [Commands.hasPermission](<https://jd.papermc.io/paper/26.4/io/papermc/paper/command/brigadier/Commands.html#hasPermission(java.lang.String)>) for permission requirements**: `.requires(Commands.hasPermission("myplugin.command"))` is a requirement the server can check directly in all of the new trees, instead of having to go through a `CommandSourceStack` lambda
+
+Since the last post, the command API also gained:
+
+- Vanilla-style command feedback on `CommandSourceStack`: [sendSuccess](<https://jd.papermc.io/paper/26.4/io/papermc/paper/command/brigadier/CommandSourceStack.html#sendSuccess(net.kyori.adventure.text.ComponentLike)>), [sendFailure](<https://jd.papermc.io/paper/26.4/io/papermc/paper/command/brigadier/CommandSourceStack.html#sendFailure(net.kyori.adventure.text.ComponentLike)>) and [sendReply](<https://jd.papermc.io/paper/26.4/io/papermc/paper/command/brigadier/CommandSourceStack.html#sendReply(net.kyori.adventure.text.ComponentLike)>), each with a MiniMessage variant. `sendSuccess` follows the `send_command_feedback` and `log_admin_commands` game rules like Vanilla commands do
+- [Commands.unrestricted](<https://jd.papermc.io/paper/26.4/io/papermc/paper/command/brigadier/Commands.html#unrestricted(java.util.function.Predicate)>) as the counterpart to `restricted`, so a command can be run from a click event without the client asking for confirmation
+
+### Config merge
+
+With `bukkit.yml` and `spigot.yml` gone, the API around them changed as well:
+
+- `Server.Spigot#getConfig`, `#getBukkitConfig`, `#getSpigotConfig` and `#getPaperConfig` have been removed
+- `Server#getSpawnLimit` and `Server#getTicksPerSpawns` are deprecated for removal and return the primary world's value. Use the [World](https://jd.papermc.io/paper/26.4/org/bukkit/World.html) methods instead
+- `World#setSpawnLimit` with a negative value now falls back to the limit from the world's config
+- `Server#getWarnOnOverload` always returns `true`
+- `Server#reloadPermissions` is deprecated for removal
+- `Server#shutdownMessage` returns the configured component as is, instead of converting it through legacy text
+
+### Other breaking changes, removals and deprecations
+
+#### Sounds in the data component API
+
+Data components that hold a sound now use [Sound](https://jd.papermc.io/paper/26.4/org/bukkit/Sound.html) instead of a `Key` or `TypedKey<Sound>`. This affects a number of the data component types. Several of these can now also be `null` for "no sound" now.
+
+For sounds that are not in the registry, such as ones from a resource pack, use the new [Sound.create](<https://jd.papermc.io/paper/26.4/org/bukkit/Sound.html#create(net.kyori.adventure.key.Key,java.lang.Float)>), now properly supporting those custom sounds.
+
+#### SoundGroup
+
+The sound getters on [SoundGroup](https://jd.papermc.io/paper/26.4/org/bukkit/SoundGroup.html) (`getBreakSound`, `getStepSound`, `getPlaceSound`, `getHitSound`, `getFallSound`) can now return `null`, as not every block has every sound, for example fluids. Plugins built against 26.3 or older keep getting a sound and fall back to the stone ones.
+
+The long deprecated `com.destroystokyo.paper.block.BlockSoundGroup` and `Block#getSoundGroup` have been removed, use [Block#getBlockSoundGroup](<https://jd.papermc.io/paper/26.4/org/bukkit/block/Block.html#getBlockSoundGroup()>).
+
+#### Registry API
+
+- [TypedKey](https://jd.papermc.io/paper/26.4/io/papermc/paper/registry/TypedKey.html) no longer extends `Key`. Call `key()` where a `Key` is needed
+- All constants in [RegistryEvents](https://jd.papermc.io/paper/26.4/io/papermc/paper/registry/event/RegistryEvents.html) are deprecated for removal. Use `RegistryEvents.entryAdd(RegistryKey.ENCHANTMENT)` and `RegistryEvents.compose(RegistryKey.ENCHANTMENT)` with the registry key instead
+- `RegistryValueSet`, its builder and `RegistrySet.valueSet` are deprecated for removal in favor of [RegistryHolderSet](https://jd.papermc.io/paper/26.4/io/papermc/paper/registry/set/RegistryHolderSet.html), which can mix registered and inlined values
+- `RegistryKeySet#resolve(Registry)` and `Registry#getTagValues` are deprecated for removal, use the new `resolve()` without arguments
+
+---
+
+## Other changes and additions
+
+Here is a selection of other notable additions since the last major update post:
+
+### Configuration
+
+- `commands.server-side-dimension-suggestions`: Dimension suggestions in commands now include worlds that were loaded after a player joined (enabled by default)
+- `entities.behavior.inactive-mob-goal-selector-throttle-rate`: Tick the goal selectors of inactive mobs less often to reduce their performance impact
+- `environment.fix-missing-tree-snow`: Fixes snowless patches on trees at chunk borders in newly generated chunks ([MC-119599](https://mojira.dev/MC-119599))
+- `chunks.min-chunk-unload-count` and `chunks.min-chunk-unload-fraction`: Control how many chunks are unloaded per tick
+- `command-blocks.time-format-pattern`: The time format used in command block output
+
+### API
+
+- [WorldClock](https://jd.papermc.io/paper/26.4/io/papermc/paper/world/WorldClock.html) API to read, set and pause clocks per [World](https://jd.papermc.io/paper/26.4/org/bukkit/World.html)
+- [PersistentDataKey](https://jd.papermc.io/paper/26.4/io/papermc/paper/persistence/PersistentDataKey.html) bundles a key with its data type for persistent data containers
+- [World#getChunkGenerationState](<https://jd.papermc.io/paper/26.4/org/bukkit/World.html#getChunkGenerationState(int,int)>) checks whether a chunk is generated without loading it
+- Batch recipe changes via [Server#addRecipes](<https://jd.papermc.io/paper/26.4/org/bukkit/Server.html#addRecipes(java.lang.Iterable)>) and [removeRecipes](<https://jd.papermc.io/paper/26.4/org/bukkit/Server.html#removeRecipes(java.lang.Iterable)>)
+- Registry types can be checked against keys and tags via [RegistryElement#is](https://jd.papermc.io/paper/26.4/io/papermc/paper/registry/RegistryElement.html)
+- Temporary entity invulnerability via [Entity#setInvulnerableTime](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#setInvulnerableTime(int)>) and [isInvulnerableTo](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#isInvulnerableTo(org.bukkit.damage.DamageSource)>)
+- Custom ally rules via [Entity#isAlliedTo](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#isAlliedTo(org.bukkit.entity.Entity)>) and `addAdditionalAlliedRule`
+- [Entity#getGravity](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#getGravity()>), [Mob#setPersistenceRequired](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Mob.html#setPersistenceRequired(boolean)>), [HumanEntity#canCriticalAttack](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/HumanEntity.html#canCriticalAttack(org.bukkit.entity.Entity)>) and [FishHook#setMaxFishHookDistance](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/FishHook.html#setMaxFishHookDistance(float)>)
+- New events: [EntityLandEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/entity/EntityLandEvent.html), [PrepareHopperTransferEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/inventory/PrepareHopperTransferEvent.html), [PlayerBundleItemSelectEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/inventory/PlayerBundleItemSelectEvent.html), [PlayerAdvancementRevokeEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/player/PlayerAdvancementRevokeEvent.html), [ItemTransportingEntitySortEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/entity/ItemTransportingEntitySortEvent.html) and [EntityPotentSulfurLaunchEvent](https://jd.papermc.io/paper/26.4/io/papermc/paper/event/entity/EntityPotentSulfurLaunchEvent.html)
+- Explorer maps for a specific structure via [Server#createExplorerMap](https://jd.papermc.io/paper/26.4/org/bukkit/Server.html)
+- [Player#getSocketAddress](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Player.html#getSocketAddress()>) for Unix domain socket connections; `Player#getAddress` can now be `null`
+
+#### Deprecations
+
+- `Entity#isInvulnerable` in favor of [isMarkedInvulnerable](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#isMarkedInvulnerable()>)
+- `LivingEntity#setRemoveWhenFarAway` in favor of [Mob#setPersistenceRequired](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Mob.html#setPersistenceRequired(boolean)>)
+
+---
+
+<DownloadButton project="Paper" />
