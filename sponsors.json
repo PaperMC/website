@@ -5,10 +5,10 @@
       "slug": "papermc",
       "stats": {
         "balance": {
-          "valueInCents": 1265378
+          "valueInCents": 1266586
         },
         "monthlySpending": {
-          "valueInCents": 121599
+          "valueInCents": 121511
         }
       },
       "contributors": {
@@ -127,12 +127,12 @@
           {
             "name": "Tyrriel",
             "image": "https://images.opencollective.com/tyrriel/avatar.png",
-            "totalAmountDonated": 22500
+            "totalAmountDonated": 23000
           },
           {
             "name": "TheMeinerLP",
             "image": "https://images.opencollective.com/themeinerlp/c508428/avatar.png",
-            "totalAmountDonated": 22500
+            "totalAmountDonated": 23000
           },
           {
             "name": "Crumbs",
@@ -220,6 +220,11 @@
             "totalAmountDonated": 10500
           },
           {
+            "name": "blue_dev",
+            "image": "https://images.opencollective.com/blue_dev/avatar.png",
+            "totalAmountDonated": 10500
+          },
+          {
             "name": "_tomcraft#5950",
             "image": "https://images.opencollective.com/guest-3e3c8d01/avatar.png",
             "totalAmountDonated": 10330
@@ -272,11 +277,6 @@
           {
             "name": "MineTexas",
             "image": "https://images.opencollective.com/guest-b4b48ed9/avatar.png",
-            "totalAmountDonated": 10000
-          },
-          {
-            "name": "blue_dev",
-            "image": "https://images.opencollective.com/blue_dev/avatar.png",
             "totalAmountDonated": 10000
           },
           {
@@ -447,7 +447,7 @@
           {
             "name": "ChromMob",
             "image": "https://images.opencollective.com/chrommob/avatar.png",
-            "totalAmountDonated": 4400
+            "totalAmountDonated": 4500
           },
           {
             "name": "Mitsui2k",
@@ -1319,8 +1319,8 @@
             "avatarUrl": "https://avatars.githubusercontent.com/u/68199735?size=64"
           },
           {
-            "login": "RealBauHD",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/71191102?size=64"
+            "login": "staudlol",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/77198963?size=64"
           },
           {
             "login": "Fanfaryy",
