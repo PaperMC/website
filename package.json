@@ -18,7 +18,7 @@
     "postinstall": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/cloudflare": "15.0.0",
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/svelte": "9.1.6",
