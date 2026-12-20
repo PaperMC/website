@@ -5,10 +5,10 @@
       "slug": "papermc",
       "stats": {
         "balance": {
-          "valueInCents": 1266586
+          "valueInCents": 1266622
         },
         "monthlySpending": {
-          "valueInCents": 121511
+          "valueInCents": 121471
         }
       },
       "contributors": {
@@ -500,6 +500,11 @@
             "totalAmountDonated": 3000
           },
           {
+            "name": "langua",
+            "image": "https://images.opencollective.com/langua/avatar.png",
+            "totalAmountDonated": 3000
+          },
+          {
             "name": "karmuss",
             "image": "https://images.opencollective.com/tofik1/avatar.png",
             "totalAmountDonated": 3000
@@ -507,11 +512,6 @@
           {
             "name": "Frozenbloo",
             "image": "https://images.opencollective.com/frozenbloo/avatar.png",
-            "totalAmountDonated": 2900
-          },
-          {
-            "name": "langua",
-            "image": "https://images.opencollective.com/langua/avatar.png",
             "totalAmountDonated": 2900
           },
           {
@@ -715,13 +715,13 @@
             "totalAmountDonated": 1400
           },
           {
-            "name": "Gresakm",
-            "image": "https://images.opencollective.com/gresakm/avatar.png",
-            "totalAmountDonated": 1300
-          },
-          {
             "name": "Florian Riedlinger",
             "image": "https://images.opencollective.com/guest-58f493e6/avatar.png",
+            "totalAmountDonated": 1400
+          },
+          {
+            "name": "Gresakm",
+            "image": "https://images.opencollective.com/gresakm/avatar.png",
             "totalAmountDonated": 1300
           },
           {
@@ -1176,7 +1176,7 @@
   "ghData": {
     "organization": {
       "sponsors": {
-        "totalCount": 46,
+        "totalCount": 47,
         "nodes": [
           {
             "login": "mbax",
@@ -1245,6 +1245,10 @@
           {
             "login": "WiIIiam278",
             "avatarUrl": "https://avatars.githubusercontent.com/u/31187453?size=64"
+          },
+          {
+            "login": "lennoxdotzip",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/31692271?size=64"
           },
           {
             "login": "Rishon",
