@@ -22,7 +22,7 @@
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/svelte": "9.1.6",
-    "@fontsource/poppins": "5.3.0",
+    "@fontsource/poppins": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
     "astro-iconset": "^0.0.6",
