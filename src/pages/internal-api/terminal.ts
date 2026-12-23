@@ -1,21 +1,10 @@
 import type { APIRoute } from "astro";
-import { downloadsPageDataKvKey, getProjectDescriptorOrError, type DownloadsPageData } from "@/utils/download";
+import { getCachedPaperStableVersion, getProjectDescriptorOrError } from "@/utils/download";
 import { env } from "cloudflare:workers";
 
 export const GET: APIRoute = async () => {
-  let ver: string | null = null;
-
   const kv = env.WEBSITE_CACHE;
-  if (kv) {
-    const cached = await kv.get(downloadsPageDataKvKey("paper"));
-    if (cached !== null) {
-      const pageData: DownloadsPageData = JSON.parse(cached);
-      const cachedVer = pageData.projectResult.value?.latestStableVersion;
-      if (cachedVer) {
-        ver = cachedVer;
-      }
-    }
-  }
+  let ver = kv ? await getCachedPaperStableVersion(kv) : null;
   if (ver === null) {
     const projectDescriptor = await getProjectDescriptorOrError("paper");
     const foundVer = projectDescriptor.value?.latestStableVersion;

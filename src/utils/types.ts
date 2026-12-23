@@ -1,3 +1,5 @@
+export const DOWNLOAD_BUILD_LIMIT = 10;
+
 export interface Project {
   project: {
     id: string;
