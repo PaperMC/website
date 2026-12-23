@@ -157,12 +157,14 @@ Here is a selection of other notable additions since the last major update post:
 - `environment.fix-missing-tree-snow`: Fixes snowless patches on trees at chunk borders in newly generated chunks ([MC-119599](https://mojira.dev/MC-119599))
 - `chunks.min-chunk-unload-count` and `chunks.min-chunk-unload-fraction`: Control how many chunks are unloaded per tick
 - `command-blocks.time-format-pattern`: The time format used in command block output
+- `environment.disable-explosion-knockback`: Now skips explosion knockback entirely instead of setting it to zero, so `EntityKnockbackEvent` is no longer called for it. It also applies to all entities now, not just players
 
 ### API
 
 - [WorldClock](https://jd.papermc.io/paper/26.4/io/papermc/paper/world/WorldClock.html) API to read, set and pause clocks per [World](https://jd.papermc.io/paper/26.4/org/bukkit/World.html)
 - [PersistentDataKey](https://jd.papermc.io/paper/26.4/io/papermc/paper/persistence/PersistentDataKey.html) bundles a key with its data type for persistent data containers
 - [World#getChunkGenerationState](<https://jd.papermc.io/paper/26.4/org/bukkit/World.html#getChunkGenerationState(int,int)>) checks whether a chunk is generated without loading it
+- Reworked [LootContext](https://jd.papermc.io/paper/26.4/org/bukkit/loot/LootContext.html) API: Contexts can now hold any of the [LootContextKeys](https://jd.papermc.io/paper/26.4/io/papermc/paper/loot/LootContextKeys.html), such as the tool, block data or damage source. Use [LootTable#requiredContextKeys](<https://jd.papermc.io/paper/26.4/org/bukkit/loot/LootTable.html#requiredContextKeys()>) and `isValidContext` to check what a loot table needs
 - Batch recipe changes via [Server#addRecipes](<https://jd.papermc.io/paper/26.4/org/bukkit/Server.html#addRecipes(java.lang.Iterable)>) and [removeRecipes](<https://jd.papermc.io/paper/26.4/org/bukkit/Server.html#removeRecipes(java.lang.Iterable)>)
 - Registry types can be checked against keys and tags via [RegistryElement#is](https://jd.papermc.io/paper/26.4/io/papermc/paper/registry/RegistryElement.html)
 - Temporary entity invulnerability via [Entity#setInvulnerableTime](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#setInvulnerableTime(int)>) and [isInvulnerableTo](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#isInvulnerableTo(org.bukkit.damage.DamageSource)>)
@@ -174,6 +176,7 @@ Here is a selection of other notable additions since the last major update post:
 
 #### Deprecations
 
+- The `LootContext.Builder` constructor, `lootedEntity` and `killer` in favor of `LootContext.builder(World)` and `with(key, value)`. The `LootTable` methods taking a `Random` are deprecated as well, set it on the context with `withRandom` instead
 - `Entity#isInvulnerable` in favor of [isMarkedInvulnerable](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Entity.html#isMarkedInvulnerable()>)
 - `LivingEntity#setRemoveWhenFarAway` in favor of [Mob#setPersistenceRequired](<https://jd.papermc.io/paper/26.4/org/bukkit/entity/Mob.html#setPersistenceRequired(boolean)>)
 
