@@ -5,10 +5,10 @@
       "slug": "papermc",
       "stats": {
         "balance": {
-          "valueInCents": 1266622
+          "valueInCents": 1267119
         },
         "monthlySpending": {
-          "valueInCents": 121471
+          "valueInCents": 121432
         }
       },
       "contributors": {
@@ -92,7 +92,7 @@
           {
             "name": "Chris Turrell",
             "image": "https://images.opencollective.com/user-e81971f1/avatar.png",
-            "totalAmountDonated": 30000
+            "totalAmountDonated": 30500
           },
           {
             "name": "Matt Artist",
@@ -735,6 +735,11 @@
             "totalAmountDonated": 1200
           },
           {
+            "name": "Karl - J",
+            "image": "https://images.opencollective.com/karl-j-bb862aff/avatar.png",
+            "totalAmountDonated": 1200
+          },
+          {
             "name": "Guest",
             "image": "https://images.opencollective.com/guest-c3771f52/avatar.png",
             "totalAmountDonated": 1200
@@ -842,11 +847,6 @@
           {
             "name": "Don Vuckovic",
             "image": "https://images.opencollective.com/don-vuckovic/586bc23/avatar.png",
-            "totalAmountDonated": 1000
-          },
-          {
-            "name": "Karl - J",
-            "image": "https://images.opencollective.com/karl-j-bb862aff/avatar.png",
             "totalAmountDonated": 1000
           },
           {
@@ -1176,7 +1176,7 @@
   "ghData": {
     "organization": {
       "sponsors": {
-        "totalCount": 47,
+        "totalCount": 50,
         "nodes": [
           {
             "login": "mbax",
@@ -1197,6 +1197,10 @@
           {
             "login": "Henkoglobin",
             "avatarUrl": "https://avatars.githubusercontent.com/u/1849233?size=64"
+          },
+          {
+            "login": "vielhuber",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/3183737?size=64"
           },
           {
             "login": "Doc94",
@@ -1295,6 +1299,10 @@
             "avatarUrl": "https://avatars.githubusercontent.com/u/53379531?size=64"
           },
           {
+            "login": "DereC4",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/53978637?size=64"
+          },
+          {
             "login": "NonSwag",
             "avatarUrl": "https://avatars.githubusercontent.com/u/54660361?size=64"
           },
@@ -1309,6 +1317,10 @@
           {
             "login": "MCHalfAssed",
             "avatarUrl": "https://avatars.githubusercontent.com/u/60336166?size=64"
+          },
+          {
+            "login": "yanhy2000",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/62503474?size=64"
           },
           {
             "login": "Boy0000",
