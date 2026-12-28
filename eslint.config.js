@@ -8,17 +8,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 export default [
   // Ignore patterns
   {
-    ignores: [
-      "dist/**",
-      "node_modules/**",
-      ".astro/**",
-      ".wrangler/**",
-      "bun.lock",
-      "*.config.js",
-      "*.config.mjs",
-      "*.config.ts",
-      "worker-configuration.d.ts",
-    ],
+    ignores: ["dist/**", "node_modules/**", ".astro/**", ".cloudflare/**", "bun.lock", "*.config.js", "*.config.mjs", "*.config.ts"],
   },
 
   // Base TypeScript configuration
