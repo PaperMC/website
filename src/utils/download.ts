@@ -1,6 +1,6 @@
 import { getLatestBuild, getProject, getVersionBuilds } from "@/utils/fill";
 import { getHangarProjects } from "@/utils/hangar";
-import { type ProjectDescriptor, type Build, type Project } from "@/utils/types";
+import { DOWNLOAD_BUILD_LIMIT, type ProjectDescriptor, type Build, type Project } from "@/utils/types";
 
 export const DOWNLOAD_PROJECT_IDS = ["paper", "velocity", "waterfall", "folia"] as const;
 export type DownloadProjectId = (typeof DOWNLOAD_PROJECT_IDS)[number];
@@ -23,6 +23,32 @@ export function downloadsPageDataKvKey(projectId: string) {
   return `downloads:${projectId}`;
 }
 
+export const PAPER_TERMINAL_VERSION_KEY = "terminal:paper:stable-version";
+const TERMINAL_VERSION_TTL_SECONDS = 60 * 60;
+
+function limitBuildHistory(result: ProjectBuildsOrError): ProjectBuildsOrError {
+  if (!result.value || result.value.builds.length <= DOWNLOAD_BUILD_LIMIT) return result;
+  return { ...result, value: { ...result.value, builds: result.value.builds.slice(0, DOWNLOAD_BUILD_LIMIT) } };
+}
+
+function limitPageBuildHistory(data: DownloadsPageData): DownloadsPageData {
+  return {
+    ...data,
+    stableBuildsResult: limitBuildHistory(data.stableBuildsResult),
+    experimentalBuildsResult: data.experimentalBuildsResult ? limitBuildHistory(data.experimentalBuildsResult) : null,
+  };
+}
+
+export async function getCachedPaperStableVersion(kv: KVNamespace): Promise<string | null> {
+  const version = await kv.get(PAPER_TERMINAL_VERSION_KEY);
+  if (version) return version;
+
+  const cached = await kv.get(downloadsPageDataKvKey("paper"));
+  if (cached === null) return null;
+  const pageData: DownloadsPageData = JSON.parse(cached);
+  return pageData.projectResult.value?.latestStableVersion || null;
+}
+
 export async function refreshDownloadsPageCache(projectId: string, kv: KVNamespace): Promise<void> {
   const data = await fetchDownloadsPageData(projectId);
   if (
@@ -31,6 +57,15 @@ export async function refreshDownloadsPageCache(projectId: string, kv: KVNamespa
     data.experimentalBuildsResult?.error === undefined
   ) {
     await kv.put(downloadsPageDataKvKey(projectId), JSON.stringify(data));
+
+    const stableVersion = data.projectResult.value?.latestStableVersion;
+    if (projectId === "paper" && stableVersion) {
+      try {
+        await kv.put(PAPER_TERMINAL_VERSION_KEY, stableVersion, { expirationTtl: TERMINAL_VERSION_TTL_SECONDS });
+      } catch (error) {
+        console.warn("Failed to refresh Paper terminal version:", error);
+      }
+    }
   }
 }
 
@@ -40,7 +75,7 @@ export async function fetchDownloadsPageData(projectId: string, kv?: KVNamespace
     if (cachedString !== null) {
       const data = JSON.parse(cachedString);
       if (data.projectResult && data.stableBuildsResult) {
-        return data;
+        return limitPageBuildHistory(data);
       }
     }
   }
@@ -66,7 +101,7 @@ export async function fetchDownloadsPageData(projectId: string, kv?: KVNamespace
 export async function fetchBuildsOrError(projectId: string, versionId: string): Promise<ProjectBuildsOrError> {
   try {
     const res = await getVersionBuilds(projectId, versionId);
-    const builds = Array.isArray(res) ? res : [];
+    const builds = Array.isArray(res) ? res.slice(0, DOWNLOAD_BUILD_LIMIT) : [];
     const latestBuild = builds[0] || undefined;
     return { value: { latest: latestBuild, builds } };
   } catch (e) {
