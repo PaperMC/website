@@ -26,9 +26,6 @@ pnpm-debug.log*
 
 .eslintcache
 
-# Cloudflare output
-.wrangler/
-
 # data branch checkout
 work/
 
