@@ -17,6 +17,7 @@ pnpm-debug.log*
 .env
 .env.production
 .dev.vars
+.secrets
 
 # macOS-specific files
 .DS_Store
@@ -26,7 +27,8 @@ pnpm-debug.log*
 
 .eslintcache
 
-.wrangler/
-
 # data branch checkout
 work/
+
+# Cloudflare
+.cloudflare/

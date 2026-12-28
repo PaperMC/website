@@ -10,15 +10,16 @@
     "format": "prettier --write --list-different .",
     "lint:eslint": "eslint . --cache",
     "lint:prettier": "prettier --check .",
-    "check:types": "wrangler types && astro sync && tsgo --noEmit",
+    "check:types": "cf workers types && astro sync && tsgo --noEmit",
     "lint": "bun run lint:eslint && bun run lint:prettier",
     "check": "bun run check:types",
     "check:all": "bun run check && bun run lint",
     "data:update": "bun scripts/update-data.ts work",
-    "postinstall": "wrangler types"
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
     "@astrojs/svelte": "9.1.7",
@@ -40,6 +41,7 @@
     "@typescript-eslint/eslint-plugin": "8.77.0",
     "@typescript-eslint/parser": "8.77.0",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "cf": "^1.4.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-astro": "3.2.3",
@@ -48,8 +50,7 @@
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-svelte": "4.2.0",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "svelte-eslint-parser": "1.13.0",
-    "wrangler": "4.166.0"
+    "svelte-eslint-parser": "1.13.0"
   },
   "devEngines": {
     "runtime": {

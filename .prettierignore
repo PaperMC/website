@@ -5,7 +5,7 @@ bun.lock
 # Build outputs
 dist/
 .astro/
-.wrangler/
+.cloudflare/
 
 # Cache
 .cache/
@@ -30,4 +30,3 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
-worker-configuration.d.ts
