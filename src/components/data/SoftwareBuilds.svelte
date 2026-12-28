@@ -22,7 +22,7 @@
 <div class="flex min-w-0 flex-col overflow-hidden">
   {#if builds}
     {#each builds.slice(0, 10) as build, idx (build.id)}
-      {@const date = new Date(build.time)}
+      {const date = $derived(new Date(build.time))}
       <div class="min-w-0">
         <div
           class="flex min-w-0 flex-row items-start rounded-md px-0 py-2 transition-colors hover:bg-gray-200 sm:px-4 dark:hover:bg-gray-800"
