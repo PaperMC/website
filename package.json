@@ -25,7 +25,7 @@
     "@fontsource/poppins": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
-    "astro-iconset": "^0.0.6",
+    "astro-iconset": "^0.0.7",
     "clsx": "2.1.1",
     "remove-markdown": "0.8.0",
     "runed": "0.38.0",
