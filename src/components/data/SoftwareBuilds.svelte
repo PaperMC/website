@@ -12,6 +12,13 @@
 
   let { project, version, builds, eol = false }: Props = $props();
 
+  let buildsWithDates = $derived(
+    builds.slice(0, DOWNLOAD_BUILD_LIMIT).map((build) => ({
+      build,
+      date: new Date(build.time),
+    }))
+  );
+
   function channelClass(ch?: Build["channel"]): string {
     if (eol) return "btn-eol";
     const c = (ch ?? "").toLowerCase();
@@ -21,8 +28,7 @@
 
 <div class="flex min-w-0 flex-col overflow-hidden">
   {#if builds}
-    {#each builds.slice(0, DOWNLOAD_BUILD_LIMIT) as build, idx (build.id)}
-      {@const date = new Date(build.time)}
+    {#each buildsWithDates as { build, date }, idx (build.id)}
       <div class="min-w-0">
         <div
           class="flex min-w-0 flex-row items-start rounded-md px-0 py-2 transition-colors hover:bg-gray-200 sm:px-4 dark:hover:bg-gray-800"
