@@ -16,7 +16,7 @@
     builds.slice(0, DOWNLOAD_BUILD_LIMIT).map((build) => ({
       build,
       date: new Date(build.time),
-    })),
+    }))
   );
 
   function channelClass(ch?: Build["channel"]): string {
