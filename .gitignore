@@ -17,6 +17,7 @@ pnpm-debug.log*
 .env
 .env.production
 .dev.vars
+.secrets
 
 # macOS-specific files
 .DS_Store
