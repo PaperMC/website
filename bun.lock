@@ -21,7 +21,6 @@
       },
       "devDependencies": {
         "@astrojs/mdx": "8.2.1",
-        "@cloudflare/vite-plugin": "^2.0.0",
         "@tailwindcss/typography": "0.5.20",
         "@types/node": "26.6.12",
         "@typescript-eslint/eslint-plugin": "8.77.0",
